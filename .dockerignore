@@ -1,0 +1,12 @@
+# Keep the build context small; colcon output is rebuilt inside the image.
+.git
+.github
+.vscode
+.devcontainer
+build
+install
+log
+**/__pycache__
+
+# Not built in the image (see Dockerfile); its bundled MuJoCo binaries are large.
+src/mujoco_ros2_control

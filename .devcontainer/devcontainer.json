@@ -1,0 +1,34 @@
+// VS Code: "Dev Containers: Reopen in Container". The repo is mounted at /ws
+// and built with colcon on first start; rebuild with `colcon build --symlink-install`.
+{
+  "name": "exo-ros (ROS 2 Jazzy)",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": "..",
+    "target": "deps"
+  },
+  "workspaceMount": "source=${localWorkspaceFolder},target=/ws,type=bind",
+  "workspaceFolder": "/ws",
+  "remoteUser": "ubuntu",
+  "runArgs": ["--ipc=host"],
+  "containerEnv": {
+    "DISPLAY": "${localEnv:DISPLAY::0}",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "QT_X11_NO_MITSHM": "1"
+  },
+  "mounts": [
+    // Linux: /tmp/.X11-unix. Windows + WSLg: set X11_SOCKET=/run/desktop/mnt/host/wslg/.X11-unix
+    "source=${localEnv:X11_SOCKET:/tmp/.X11-unix},target=/tmp/.X11-unix,type=bind"
+  ],
+  "forwardPorts": [8765],
+  "postCreateCommand": "bash -ic 'colcon build --symlink-install --packages-skip mujoco_ros2_control'",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools-extension-pack",
+        "ms-python.python",
+        "ms-iot.vscode-ros"
+      ]
+    }
+  }
+}

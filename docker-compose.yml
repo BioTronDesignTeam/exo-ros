@@ -1,0 +1,30 @@
+# Run exo-ros without installing ROS 2. See README "Run with Docker".
+#
+#   docker compose up --build                 # launch bringup (RViz + nodes)
+#   docker compose exec exo bash              # another shell in the same container
+#
+# Gamepad (Linux only):  docker compose -f docker-compose.yml -f docker-compose.joystick.yml up
+services:
+  exo:
+    build:
+      context: .
+      target: runtime
+    image: exo-ros:jazzy
+    container_name: exo-ros
+    # Shared memory for DDS; also lets `docker compose exec` shells talk to the nodes.
+    ipc: host
+    environment:
+      DISPLAY: ${DISPLAY:-:0}
+      WAYLAND_DISPLAY: ${WAYLAND_DISPLAY:-}
+      # Software OpenGL works everywhere (WSLg, VMs, no GPU). Set to 0 for GPU rendering.
+      LIBGL_ALWAYS_SOFTWARE: ${LIBGL_ALWAYS_SOFTWARE:-1}
+      QT_X11_NO_MITSHM: "1"
+      ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-0}
+    volumes:
+      # X11 socket. Linux default: /tmp/.X11-unix
+      # Windows (Docker Desktop + WSLg): set X11_SOCKET=/run/desktop/mnt/host/wslg/.X11-unix
+      - ${X11_SOCKET:-/tmp/.X11-unix}:/tmp/.X11-unix
+    ports:
+      - "8765:8765"   # Foxglove bridge (optional, browser-based visualization)
+    stdin_open: true
+    tty: true

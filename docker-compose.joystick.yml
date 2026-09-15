@@ -1,0 +1,12 @@
+# Override that passes a gamepad into the container (Linux hosts only).
+#
+#   docker compose -f docker-compose.yml -f docker-compose.joystick.yml up --build
+#   docker compose exec exo ros2 run joy joy_node
+#
+# Change the device if your controller is not js0 (check `ls /dev/input`).
+services:
+  exo:
+    devices:
+      - /dev/input/js0:/dev/input/js0
+    device_cgroup_rules:
+      - "c 13:* rmw"
