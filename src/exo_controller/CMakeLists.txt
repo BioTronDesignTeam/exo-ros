@@ -8,7 +8,6 @@ if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
 endif()
 
 find_package(ament_cmake REQUIRED)
-find_package(ros2_control_cmake REQUIRED)
 find_package(controller_interface REQUIRED)
 find_package(hardware_interface REQUIRED)
 find_package(pluginlib REQUIRED)
@@ -54,11 +53,6 @@ install(
 install(EXPORT export_${PROJECT_NAME}
   NAMESPACE ${PROJECT_NAME}::
   DESTINATION share/${PROJECT_NAME}/cmake
-)
-
-install(
-  DIRECTORY config
-  DESTINATION share/${PROJECT_NAME}
 )
 
 ament_export_include_directories(
