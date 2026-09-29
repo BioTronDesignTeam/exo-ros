@@ -11,7 +11,7 @@ It is designed with a **modular robotics architecture** separating description, 
 - NVIDIA Isaac Sim
 
 ## Project Packages Break Down
-- **assembly** — Robot description package containing URDF models, meshes, and visualization launch files.  
+- **exo_description** — Robot description package: URDF model, meshes, RViz config and display launch file.  
 - **bringup_robot** — System launch package used to start the full robot stack.  
 - **exo_controller** — Main control node that generates motor commands using ros2_control.  
 - **exo_msgs** — Custom ROS2 messages for robot intent and state communication.  

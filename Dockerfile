@@ -20,7 +20,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
 
 # Only package.xml files are copied first, so the (slow) dependency install
 # layer is cached until a dependency actually changes.
-COPY src/assembly/package.xml        /tmp/deps/src/assembly/package.xml
+COPY src/exo_description/package.xml /tmp/deps/src/exo_description/package.xml
 COPY src/bringup_robot/package.xml   /tmp/deps/src/bringup_robot/package.xml
 COPY src/exo_controller/package.xml  /tmp/deps/src/exo_controller/package.xml
 COPY src/exo_msgs/package.xml        /tmp/deps/src/exo_msgs/package.xml

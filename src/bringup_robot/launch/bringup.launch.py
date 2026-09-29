@@ -9,9 +9,9 @@ from launch_ros.actions import Node
 def generate_launch_description():
     use_sim_time = LaunchConfiguration('use_sim_time', default=True)
 
-    launch_assembly = IncludeLaunchDescription(
+    launch_description = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
-            PathJoinSubstitution([FindPackageShare('assembly'), 'launch', 'display.launch.py'])
+            PathJoinSubstitution([FindPackageShare('exo_description'), 'launch', 'display.launch.py'])
         )
     )
     start_input_mapper = Node(
@@ -31,7 +31,7 @@ def generate_launch_description():
             default_value=use_sim_time,
             description='If true, use simulated clock'
         ),
-        launch_assembly,
+        launch_description,
         start_input_mapper,
         start_state_estimator,
     ])
