@@ -7,6 +7,8 @@
   <mujoco>
     <compiler discardvisual="false" fusestatic="false"/>
   </mujoco>
+  <!-- Joints: left/right_hip_joint (hip flexion motor) and left/right_knee_joint (knee motor).
+       *_hip_rotation_fixed and *_hip_abduction_fixed are locked in the current hardware. -->
   <!-- Empty root link: KDL (robot_state_publisher) ignores inertia on the root link. -->
   <link name="root_link" />
   <joint name="root_joint" type="fixed">
@@ -96,8 +98,8 @@
     </collision>
   </link>
   <joint
-    name="hip_clevis_right"
-    type="revolute">
+    name="right_hip_rotation_fixed"
+    type="fixed">
     <origin
       xyz="-0.26047 0 0"
       rpy="1.5708 0 0" />
@@ -105,13 +107,6 @@
       link="base_link" />
     <child
       link="hip_clevis_link_right" />
-    <axis
-      xyz="0 1 0" />
-    <limit
-      lower="-6.28318"
-      upper="6.28318"
-      effort="100"
-      velocity="6.28318" />
   </joint>
   <link
     name="hip_joint_link_right">
@@ -154,8 +149,8 @@
     </collision>
   </link>
   <joint
-    name="hip_joint_right"
-    type="revolute">
+    name="right_hip_abduction_fixed"
+    type="fixed">
     <origin
       xyz="0.0098811 -0.04195 0.022964"
       rpy="0 0 0" />
@@ -163,13 +158,6 @@
       link="hip_clevis_link_right" />
     <child
       link="hip_joint_link_right" />
-    <axis
-      xyz="0.39524 0 0.91858" />
-    <limit
-      lower="-6.2832"
-      upper="6.2832"
-      effort="100"
-      velocity="6.2832" />
   </joint>
   <link
     name="thigh_link_right">
@@ -212,7 +200,7 @@
     </collision>
   </link>
   <joint
-    name="thigh_right"
+    name="right_hip_joint"
     type="revolute">
     <origin
       xyz="-0.029489 -0.10965 -0.014528"
@@ -270,7 +258,7 @@
     </collision>
   </link>
   <joint
-    name="shank_right"
+    name="right_knee_joint"
     type="revolute">
     <origin
       xyz="-0.075414 -0.46312 -0.029215"
@@ -328,8 +316,8 @@
     </collision>
   </link>
   <joint
-    name="hip_clevis_left"
-    type="revolute">
+    name="left_hip_rotation_fixed"
+    type="fixed">
     <origin
       xyz="0.26047 0 0"
       rpy="1.5708 0 0" />
@@ -337,13 +325,6 @@
       link="base_link" />
     <child
       link="hip_clevis_link_left" />
-    <axis
-      xyz="0 1 0" />
-    <limit
-      lower="-6.28318"
-      upper="6.28318"
-      effort="100"
-      velocity="6.28318" />
   </joint>
   <link
     name="hip_joint_link_left">
@@ -386,8 +367,8 @@
     </collision>
   </link>
   <joint
-    name="hip_joint_left"
-    type="revolute">
+    name="left_hip_abduction_fixed"
+    type="fixed">
     <origin
       xyz="-0.0098811 -0.04195 0.022964"
       rpy="0 0 0" />
@@ -395,13 +376,6 @@
       link="hip_clevis_link_left" />
     <child
       link="hip_joint_link_left" />
-    <axis
-      xyz="0.39524 0 -0.91858" />
-    <limit
-      lower="-6.28318"
-      upper="6.28318"
-      effort="100"
-      velocity="6.28318" />
   </joint>
   <link
     name="thigh_link_left">
@@ -444,7 +418,7 @@
     </collision>
   </link>
   <joint
-    name="thigh_left"
+    name="left_hip_joint"
     type="revolute">
     <origin
       xyz="0.029489 -0.10965 -0.014528"
@@ -502,7 +476,7 @@
     </collision>
   </link>
   <joint
-    name="shank_left"
+    name="left_knee_joint"
     type="revolute">
     <origin
       xyz="0.075414 -0.46312 -0.029215"
