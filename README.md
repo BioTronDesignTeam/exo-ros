@@ -15,10 +15,9 @@ It is designed with a **modular robotics architecture** separating description, 
 - **bringup_robot** — System launch package used to start the full robot stack.  
 - **exo_controller** — Main control node that generates motor commands using ros2_control.  
 - **exo_msgs** — Custom ROS2 messages for robot intent and state communication.  
-- **input_mapper** — Converts raw sensor inputs into high-level user intent commands.  
+- **input_mapper** — Converts operator input into joint commands and intent. It still reads `/joy` from the earlier gamepad setup; the replacement input (enable, mode, e-stop) is not chosen yet.  
 - **state_estimator** — Fuses sensor data to estimate robot state.  
 - **mujoco_ros2_control** — MuJoCo simulation interface for testing control algorithms.  
-- **ps_ros2_common** — PlayStation controller ROS2 input interface library.  
 
 ## Run with Docker (no ROS 2 install needed)
 
@@ -61,21 +60,6 @@ docker compose exec exo ros2 launch foxglove_bridge foxglove_bridge_launch.xml
 ```
 
 Then open <https://app.foxglove.dev> and choose **Open connection** → `ws://localhost:8765`.
-
-### PlayStation controller
-
-`input_mapper` reads `/joy`. On a **Linux** host, pass the gamepad in and start the joystick driver:
-
-```bash
-docker compose -f docker-compose.yml -f docker-compose.joystick.yml up --build
-docker compose exec exo ros2 run joy joy_node
-```
-
-On Windows and macOS, USB devices can't easily be passed into Docker. You can publish fake input instead:
-
-```bash
-docker compose exec exo ros2 topic pub /joy sensor_msgs/msg/Joy "{axes: [0,0.5,0,0,0,0.5], buttons: [0,0,0,0,0,0]}" -r 10
-```
 
 ### Develop in VS Code
 

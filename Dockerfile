@@ -25,14 +25,12 @@ COPY src/bringup_robot/package.xml   /tmp/deps/src/bringup_robot/package.xml
 COPY src/exo_controller/package.xml  /tmp/deps/src/exo_controller/package.xml
 COPY src/exo_msgs/package.xml        /tmp/deps/src/exo_msgs/package.xml
 COPY src/input_mapper/package.xml    /tmp/deps/src/input_mapper/package.xml
-COPY src/ps_ros2_common/package.xml  /tmp/deps/src/ps_ros2_common/package.xml
 COPY src/state_estimator/package.xml /tmp/deps/src/state_estimator/package.xml
 
 RUN apt-get update \
  && rosdep update --rosdistro ${ROS_DISTRO} \
  && rosdep install --from-paths /tmp/deps/src --ignore-src -y --rosdistro ${ROS_DISTRO} \
  && apt-get install -y --no-install-recommends \
-      ros-${ROS_DISTRO}-joy \
       ros-${ROS_DISTRO}-foxglove-bridge \
       python3-colcon-common-extensions \
  && rm -rf /var/lib/apt/lists/* /tmp/deps

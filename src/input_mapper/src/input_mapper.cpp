@@ -1,6 +1,7 @@
 #include "input_mapper/input_mapper.hpp"
 
 namespace {
+    // TODO: remove joystick control; implement control by policy
     constexpr auto DEFAULT_JOYSTICK_TOPIC = "/joy";
     constexpr auto DEFAULT_EXO_STATE_TOPIC = "/exo_states";
 }
