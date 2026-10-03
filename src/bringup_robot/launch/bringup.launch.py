@@ -19,11 +19,6 @@ def generate_launch_description():
         executable='input_mapper',
         output='screen'
     )
-    start_state_estimator = Node(
-        package='state_estimator',
-        executable='state_estimator',
-        output='screen'
-    )
 
     return LaunchDescription([
         DeclareLaunchArgument(
@@ -33,5 +28,4 @@ def generate_launch_description():
         ),
         launch_description,
         start_input_mapper,
-        start_state_estimator,
     ])

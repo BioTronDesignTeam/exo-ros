@@ -16,7 +16,6 @@ It is designed with a **modular robotics architecture** separating description, 
 - **exo_controller** — Main control node that generates motor commands using ros2_control.  
 - **exo_msgs** — Custom ROS2 messages for robot intent and state communication.  
 - **input_mapper** — Converts operator input into joint commands and intent. It still reads `/joy` from the earlier gamepad setup; the replacement input (enable, mode, e-stop) is not chosen yet.  
-- **state_estimator** — Fuses sensor data to estimate robot state.  
 - **mujoco_ros2_control** — MuJoCo simulation interface for testing control algorithms.  
 
 ## Run with Docker (no ROS 2 install needed)
@@ -39,7 +38,7 @@ The only requirement is Docker: [Docker Desktop](https://www.docker.com/products
 docker compose up --build
 ```
 
-The first build downloads the ROS image (~4 GB) and takes several minutes. Later runs start immediately. This launches `bringup_robot/bringup.launch.py`: RViz, `robot_state_publisher`, the joint-slider GUI, `input_mapper` and `state_estimator`.
+The first build downloads the ROS image (~4 GB) and takes several minutes. Later runs start immediately. This launches `bringup_robot/bringup.launch.py`: RViz, `robot_state_publisher`, the joint-slider GUI and `input_mapper`.
 
 Open more shells in the running container (ROS is already sourced):
 
