@@ -21,8 +21,8 @@
     name="base_link">
     <inertial>
       <origin
-        xyz="1.6321365279959e-05 0.06621492254656 0.06231273790613"
-        rpy="0 0 0" />
+        xyz="-0.0662149 1.63214e-05 0.0623127"
+        rpy="0 0 1.5708" />
       <mass
         value="1.50240017687001" />
       <inertia
@@ -35,8 +35,8 @@
     </inertial>
     <visual>
       <origin
-        xyz="-1.13453 1.1454 -1.1226"
-        rpy="0 0 0" />
+        xyz="-1.1454 -1.13453 -1.1226"
+        rpy="0 0 1.5708" />
       <geometry>
         <mesh
           filename="package://exo_description/meshes/meshes_hi/base_link.STL" />
@@ -49,8 +49,8 @@
     </visual>
     <collision>
       <origin
-        xyz="-1.13453 1.1454 -1.1226"
-        rpy="0 0 0" />
+        xyz="-1.1454 -1.13453 -1.1226"
+        rpy="0 0 1.5708" />
       <geometry>
         <mesh
           filename="package://exo_description/meshes/meshes_lo/base_link.STL" />
@@ -101,8 +101,8 @@
     name="right_hip_rotation_fixed"
     type="fixed">
     <origin
-      xyz="-0.26047 0 0"
-      rpy="1.5708 0 0" />
+      xyz="0 -0.26047 0"
+      rpy="1.5708 1.45183e-06 1.16446" />
     <parent
       link="base_link" />
     <child
@@ -153,7 +153,7 @@
     type="fixed">
     <origin
       xyz="0.0098811 -0.04195 0.022964"
-      rpy="0 0 0" />
+      rpy="0.0580266 -0.00392956 0.135196" />
     <parent
       link="hip_clevis_link_right" />
     <child
@@ -204,7 +204,7 @@
     type="revolute">
     <origin
       xyz="-0.029489 -0.10965 -0.014528"
-      rpy="0 0 0" />
+      rpy="-0.10933 0.0202746 0.0461736" />
     <parent
       link="hip_joint_link_right" />
     <child
@@ -212,10 +212,10 @@
     <axis
       xyz="-0.90863 0.14673 0.39097" />
     <limit
-      lower="-6.2832"
-      upper="6.2832"
-      effort="100"
-      velocity="6.2832" />
+      lower="-0.2618"
+      upper="1.7453"
+      effort="40"
+      velocity="5" />
   </joint>
   <link
     name="shank_link_right">
@@ -268,12 +268,12 @@
     <child
       link="shank_link_right" />
     <axis
-      xyz="-0.90863 0.14673 0.39097" />
+      xyz="0.90863 -0.14673 -0.39097" />
     <limit
-      lower="-6.2832"
-      upper="6.2832"
-      effort="100"
-      velocity="6.2832" />
+      lower="0.0000"
+      upper="1.7453"
+      effort="40"
+      velocity="5" />
   </joint>
   <link
     name="hip_clevis_link_left">
@@ -319,8 +319,8 @@
     name="left_hip_rotation_fixed"
     type="fixed">
     <origin
-      xyz="0.26047 0 0"
-      rpy="1.5708 0 0" />
+      xyz="0 0.26047 0"
+      rpy="1.5708 -1.45183e-06 1.97713" />
     <parent
       link="base_link" />
     <child
@@ -371,7 +371,7 @@
     type="fixed">
     <origin
       xyz="-0.0098811 -0.04195 0.022964"
-      rpy="0 0 0" />
+      rpy="0.0580266 0.00392956 -0.135196" />
     <parent
       link="hip_clevis_link_left" />
     <child
@@ -422,18 +422,18 @@
     type="revolute">
     <origin
       xyz="0.029489 -0.10965 -0.014528"
-      rpy="0 0 0" />
+      rpy="-0.10933 -0.0202746 -0.0461736" />
     <parent
       link="hip_joint_link_left" />
     <child
       link="thigh_link_left" />
     <axis
-      xyz="0.90863 0.14673 0.39097" />
+      xyz="-0.90863 -0.14673 -0.39097" />
     <limit
-      lower="-6.28318"
-      upper="6.28318"
-      effort="100"
-      velocity="6.28318" />
+      lower="-0.2618"
+      upper="1.7453"
+      effort="40"
+      velocity="5" />
   </joint>
   <link
     name="shank_link_left">
@@ -488,9 +488,9 @@
     <axis
       xyz="0.90863 0.14673 0.39097" />
     <limit
-      lower="-6.28318"
-      upper="6.28318"
-      effort="100"
-      velocity="6.28318" />
+      lower="0.0000"
+      upper="1.7453"
+      effort="40"
+      velocity="5" />
   </joint>
 </robot>
