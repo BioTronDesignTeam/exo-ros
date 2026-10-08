@@ -38,7 +38,7 @@ The only requirement is Docker: [Docker Desktop](https://www.docker.com/products
 docker compose up --build
 ```
 
-The first build downloads the ROS image (~4 GB) and takes several minutes. Later runs start immediately. This launches `bringup_robot/bringup.launch.py`: RViz, `robot_state_publisher`, the joint-slider GUI and `input_mapper`.
+The first build downloads the ROS image (~4 GB) and takes several minutes. Later runs start immediately. This launches `bringup_robot/bringup.launch.py`: `robot_state_publisher`, the ros2_control controller manager with mock hardware, `joint_state_broadcaster` (the only `/joint_states` publisher) and RViz. To view the model alone with joint sliders, run `ros2 launch exo_description display.launch.py`.
 
 Open more shells in the running container (ROS is already sourced):
 

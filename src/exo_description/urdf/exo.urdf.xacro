@@ -1,0 +1,12 @@
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="exo">
+
+  <xacro:arg name="hardware_type" default="mock" />
+
+  <!-- Geometry, inertia, joints and limits (CAD export) -->
+  <xacro:include filename="$(find exo_description)/urdf/MkI_FA900_Full_Body_Assembly.urdf" />
+
+  <!-- Actuated joints and their command/state interfaces -->
+  <xacro:include filename="$(find exo_description)/urdf/exo.ros2_control.xacro" />
+  <xacro:exo_ros2_control hardware_type="$(arg hardware_type)" />
+
+</robot>

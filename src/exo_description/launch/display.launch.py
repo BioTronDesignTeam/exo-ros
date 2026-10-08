@@ -29,7 +29,7 @@ def generate_launch_description():
         DeclareLaunchArgument(
             'model',
             default_value=PathJoinSubstitution(
-                [pkg_share, 'urdf', 'MkI_FA900_Full_Body_Assembly.urdf']),
+                [pkg_share, 'urdf', 'exo.urdf.xacro']),
             description='Path to the URDF/xacro file'),
         DeclareLaunchArgument(
             'gui', default_value='true',

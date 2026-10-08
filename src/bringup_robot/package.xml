@@ -3,11 +3,24 @@
 <package format="3">
   <name>bringup_robot</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
+  <description>Launch files and controller config that bring up the exoskeleton stack</description>
   <maintainer email="gaeunyoo3626@gmail.com">Sarah Yoo</maintainer>
   <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>xacro</exec_depend>
+  <exec_depend>exo_description</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>controller_manager</exec_depend>
+  <!-- mock_components/GenericSystem lives in hardware_interface -->
+  <exec_depend>hardware_interface</exec_depend>
+  <exec_depend>joint_state_broadcaster</exec_depend>
+  <!-- `ros2 control ...` CLI for inspecting controllers and interfaces -->
+  <exec_depend>ros2controlcli</exec_depend>
 
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>

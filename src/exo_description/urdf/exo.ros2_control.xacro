@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<!--
+  ros2_control description for the 4 actuated joints (hip flexion, knee flexion per leg).
+  Joint names must match the joints in MkI_FA900_Full_Body_Assembly.urdf.
+
+  Interfaces per joint:
+    command: effort (N·m), clamped to the motor limit (40 N·m)
+    state:   position (rad), velocity (rad/s), effort (N·m)
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:property name="max_effort" value="40.0" />
+
+  <xacro:macro name="exo_joint" params="name">
+    <joint name="${name}">
+      <command_interface name="effort">
+        <param name="min">${-max_effort}</param>
+        <param name="max">${max_effort}</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="effort">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+    </joint>
+  </xacro:macro>
+
+  <xacro:macro name="exo_ros2_control" params="hardware_type">
+    <ros2_control name="ExoSystem" type="system">
+      <hardware>
+        <xacro:if value="${hardware_type == 'mock'}">
+          <!-- Visualization only: no physics, joints stay at their initial position. -->
+          <plugin>mock_components/GenericSystem</plugin>
+        </xacro:if>
+        <!-- sim (mujoco_ros2_control/MujocoSystemInterface) and real (CAN/ODrive) come later. -->
+      </hardware>
+      <xacro:exo_joint name="left_hip_joint" />
+      <xacro:exo_joint name="left_knee_joint" />
+      <xacro:exo_joint name="right_hip_joint" />
+      <xacro:exo_joint name="right_knee_joint" />
+    </ros2_control>
+  </xacro:macro>
+
+</robot>
