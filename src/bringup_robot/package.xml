@@ -19,9 +19,14 @@
   <!-- mock_components/GenericSystem lives in hardware_interface -->
   <exec_depend>hardware_interface</exec_depend>
   <exec_depend>joint_state_broadcaster</exec_depend>
+  <exec_depend>exo_controller</exec_depend>
+  <exec_depend>input_mapper</exec_depend>
+  <exec_depend>joy</exec_depend>
   <!-- `ros2 control ...` CLI for inspecting controllers and interfaces -->
   <exec_depend>ros2controlcli</exec_depend>
 
+  <test_depend>ament_cmake_pytest</test_depend>
+  <test_depend>python3-yaml</test_depend>
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>
 

@@ -1,11 +1,15 @@
-"""Bring up the exoskeleton stack on ros2_control.
+"""
+Bring up the exoskeleton stack on ros2_control.
 
     ros2 launch bringup_robot bringup.launch.py                       # mock hardware + RViz
     ros2 launch bringup_robot bringup.launch.py rviz:=false           # headless
+    ros2 launch bringup_robot bringup.launch.py teleop:=true          # + joy and input_mapper
 
-hardware_type picks the ros2_control hardware plugin (see exo_description/urdf/exo.ros2_control.xacro).
+hardware_type picks the ros2_control hardware plugin
+(see exo_description/urdf/exo.ros2_control.xacro).
 Only 'mock' exists so far; 'sim' (MuJoCo) and 'real' (CAN/ODrive) come later.
 joint_state_broadcaster is the only publisher of /joint_states.
+exo_controller starts active with zero torque; see exo_controller/README.md.
 """
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
@@ -20,6 +24,7 @@ def generate_launch_description():
     hardware_type = LaunchConfiguration('hardware_type')
     rviz = LaunchConfiguration('rviz')
     use_sim_time = LaunchConfiguration('use_sim_time')
+    teleop = LaunchConfiguration('teleop')
 
     robot_description = ParameterValue(
         Command([
@@ -41,6 +46,9 @@ def generate_launch_description():
         DeclareLaunchArgument('rviz', default_value='true', description='Start RViz'),
         DeclareLaunchArgument(
             'use_sim_time', default_value='false', description='Use /clock from a simulator'),
+        DeclareLaunchArgument(
+            'teleop', default_value='false',
+            description='Start joy_node and input_mapper (gamepad -> /intent, /teleop_cmd)'),
 
         # Publishes /robot_description (read by the controller manager) and TF from /joint_states.
         Node(
@@ -61,6 +69,25 @@ def generate_launch_description():
             package='controller_manager',
             executable='spawner',
             arguments=['joint_state_broadcaster', '--controller-manager', '/controller_manager'],
+            output='screen'),
+
+        Node(
+            package='controller_manager',
+            executable='spawner',
+            arguments=['exo_controller', '--controller-manager', '/controller_manager'],
+            output='screen'),
+
+        Node(
+            package='joy',
+            executable='joy_node',
+            parameters=[{'use_sim_time': use_sim_time}],
+            condition=IfCondition(teleop),
+            output='screen'),
+        Node(
+            package='input_mapper',
+            executable='input_mapper',
+            parameters=[{'use_sim_time': use_sim_time}],
+            condition=IfCondition(teleop),
             output='screen'),
 
         Node(

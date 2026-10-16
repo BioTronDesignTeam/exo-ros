@@ -4,3 +4,24 @@ controller_manager:
 
     joint_state_broadcaster:
       type: joint_state_broadcaster/JointStateBroadcaster
+
+    exo_controller:
+      type: exo_controller/ExoController
+
+exo_controller:
+  ros__parameters:
+    # Must match the <ros2_control> joints in exo_description/urdf/exo.ros2_control.xacro
+    # (checked by bringup_robot/test/test_joint_names.py). Position and effort limits
+    # come from the URDF.
+    joints: [left_hip_joint, left_knee_joint, right_hip_joint, right_knee_joint]
+
+    # TELEOP PD gains, same order as joints. Placeholders: tune on the real exo.
+    kp: [20.0, 20.0, 20.0, 20.0]  # N*m/rad
+    kd: [1.0, 1.0, 1.0, 1.0]      # N*m*s/rad
+
+    # max_effort: [40.0, 40.0, 40.0, 40.0]  # optional, can only tighten the URDF limit
+    max_effort_rate: 200.0      # N*m/s
+    max_teleop_velocity: 1.0    # rad/s
+    command_timeout: 0.1        # s, /teleop_cmd and /policy_torque
+    intent_timeout: 0.25        # s, /intent
+    status_rate: 50.0           # Hz, /exo_controller/status

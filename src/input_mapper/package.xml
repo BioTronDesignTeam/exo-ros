@@ -3,7 +3,7 @@
 <package format="3">
   <name>input_mapper</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
+  <description>Maps a gamepad (/joy) to /intent and /teleop_cmd for exo_controller</description>
   <maintainer email="gaeunyoo3626@gmail.com">Sarah Yoo</maintainer>
   <license>Apache-2.0</license>
 

@@ -3,7 +3,7 @@
          type="exo_controller::ExoController"
          base_class_type="controller_interface::ControllerInterface">
     <description>
-        a controller for exo
+        Exoskeleton effort controller: IDLE/TELEOP/POLICY modes with safety limits and a latched e-stop
     </description>
   </class>
 </library>

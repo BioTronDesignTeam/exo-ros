@@ -49,3 +49,5 @@ next-env.d.ts
 dist/
 .astro/
 docs/node_modules/*
+__pycache__/
+*.pyc
