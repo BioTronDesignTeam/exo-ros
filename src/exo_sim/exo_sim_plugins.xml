@@ -1,0 +1,9 @@
+<library path="exo_sim">
+  <class name="exo_sim/TopicSystem"
+         type="exo_sim::TopicSystem"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>
+      Hardware that exchanges joint states and effort commands with a simulator over topics
+    </description>
+  </class>
+</library>
