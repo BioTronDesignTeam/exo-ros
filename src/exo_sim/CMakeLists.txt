@@ -34,6 +34,7 @@ target_link_libraries(exo_sim PUBLIC
 pluginlib_export_plugin_description_file(hardware_interface exo_sim_plugins.xml)
 
 install(DIRECTORY include/ DESTINATION include/${PROJECT_NAME})
+install(PROGRAMS scripts/exo_sim_node.py DESTINATION lib/${PROJECT_NAME} RENAME exo_sim_node)
 install(TARGETS exo_sim
   EXPORT export_${PROJECT_NAME}
   ARCHIVE DESTINATION lib
