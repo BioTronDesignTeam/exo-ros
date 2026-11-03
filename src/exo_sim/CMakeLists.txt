@@ -34,13 +34,18 @@ target_link_libraries(exo_sim PUBLIC
 pluginlib_export_plugin_description_file(hardware_interface exo_sim_plugins.xml)
 
 install(DIRECTORY include/ DESTINATION include/${PROJECT_NAME})
-install(PROGRAMS scripts/exo_sim_node.py DESTINATION lib/${PROJECT_NAME} RENAME exo_sim_node)
 install(TARGETS exo_sim
   EXPORT export_${PROJECT_NAME}
   ARCHIVE DESTINATION lib
   LIBRARY DESTINATION lib
   RUNTIME DESTINATION bin
 )
+install(PROGRAMS scripts/exo_sim_node.py DESTINATION lib/${PROJECT_NAME} RENAME exo_sim_node)
+
+if(BUILD_TESTING)
+  find_package(ament_cmake_pytest REQUIRED)
+  ament_add_pytest_test(test_exo_sim_node test/test_exo_sim_node.py)
+endif()
 
 ament_export_targets(export_${PROJECT_NAME})
 ament_export_dependencies(hardware_interface pluginlib rclcpp rclcpp_lifecycle realtime_tools sensor_msgs)
