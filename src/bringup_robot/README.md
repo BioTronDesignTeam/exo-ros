@@ -30,7 +30,10 @@ Instead of launching multiple components manually, this package provides a **sin
 5. With `teleop:=true`: `joy_node` and `input_mapper` (gamepad → `/intent`, `/teleop_cmd`).
 6. RViz, unless `rviz:=false` is passed.
 
-The ros2_control hardware is chosen with `hardware_type`. Only `mock` (`mock_components/GenericSystem`) exists today: the joints hold their initial position and there is no physics. The `sim` option (MuJoCo) and the `real` option (motor drivers) will be added later.
+The ros2_control hardware is chosen with `hardware_type`:
+- `mock` (`mock_components/GenericSystem`): the joints hold their initial position and there is no physics.
+- `sim`: the exo-RL-mujoco training environment (the MyoLeg person wearing the exo) through `exo_sim`. It also starts `exo_sim_node` and turns on sim time. See `exo_sim/README.md`.
+- `real` (motor drivers) will be added later.
 
 ---
 
@@ -40,14 +43,18 @@ The ros2_control hardware is chosen with `hardware_type`. Only `mock` (`mock_com
 ros2 launch bringup_robot bringup.launch.py                 # mock hardware + RViz
 ros2 launch bringup_robot bringup.launch.py rviz:=false     # headless
 ros2 launch bringup_robot bringup.launch.py teleop:=true    # + gamepad
+ros2 launch bringup_robot bringup.launch.py hardware_type:=sim ml_repo:=/path/to/exo-RL-mujoco
 ```
 
 | Argument | Default | Meaning |
 |---|---|---|
-| `hardware_type` | `mock` | ros2_control hardware plugin (only `mock` for now) |
+| `hardware_type` | `mock` | ros2_control hardware: `mock` or `sim` |
 | `rviz` | `true` | Start RViz |
-| `use_sim_time` | `false` | Use `/clock` from a simulator |
+| `use_sim_time` | `true` for `sim`, else `false` | Use `/clock` from the simulator |
 | `teleop` | `false` | Start `joy_node` and `input_mapper` |
+| `ml_repo` | — | `sim` only: path to exo-RL-mujoco |
+| `task` | `squat` | `sim` only: what the simulated person does |
+| `sim_realtime` | `true` | `sim` only: pace at real time, or run flat out |
 
 To view the model by itself with joint sliders (no ros2_control), run `ros2 launch exo_description display.launch.py`.
 

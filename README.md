@@ -16,7 +16,8 @@ It is designed with a **modular robotics architecture** separating description, 
 - **exo_controller** — ros2_control controller: IDLE/TELEOP/POLICY modes behind torque, rate and position limits, command timeouts, NaN checks and a latched e-stop.  
 - **exo_msgs** — Custom ROS2 messages for robot intent and state communication.  
 - **input_mapper** — Maps a gamepad (`/joy`) to `/intent` (enable, mode, e-stop) and `/teleop_cmd` for `exo_controller`.  
-- **mujoco_ros2_control** — MuJoCo simulation interface for testing control algorithms.  
+- **exo_sim** — `hardware_type:=sim`: runs the exo-RL-mujoco training environment (MyoLeg + exo) as the hardware behind ros2_control.  
+- **mujoco_ros2_control** — vendored MuJoCo ros2_control interface (not used: MyoLeg's muscles need exo-RL-mujoco's Python controller, so `exo_sim` runs that env instead).  
 
 ## Run with Docker (no ROS 2 install needed)
 
