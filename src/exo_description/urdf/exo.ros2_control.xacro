@@ -36,7 +36,13 @@
           <!-- Visualization only: no physics, joints stay at their initial position. -->
           <plugin>mock_components/GenericSystem</plugin>
         </xacro:if>
-        <!-- sim (mujoco_ros2_control/MujocoSystemInterface) and real (CAN/ODrive) come later. -->
+        <xacro:if value="${hardware_type == 'sim'}">
+          <!-- exo-RL-mujoco training env (MyoLeg + exo), run by exo_sim/exo_sim_node -->
+          <plugin>exo_sim/TopicSystem</plugin>
+          <param name="state_topic">/sim/joint_states</param>
+          <param name="command_topic">/sim/joint_commands</param>
+        </xacro:if>
+        <!-- real (CAN/ODrive) comes later. -->
       </hardware>
       <xacro:exo_joint name="left_hip_joint" />
       <xacro:exo_joint name="left_knee_joint" />
