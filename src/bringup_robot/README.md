@@ -27,8 +27,7 @@ Instead of launching multiple components manually, this package provides a **sin
 2. `ros2_control_node`, the controller manager, configured by `config/controllers.yaml` (500 Hz).
 3. `joint_state_broadcaster`, the only publisher of `/joint_states`.
 4. `exo_controller`, which starts with zero torque and needs `/intent` to enable (see `exo_controller/README.md`).
-5. With `teleop:=true`: `joy_node` and `input_mapper` (gamepad → `/intent`, `/teleop_cmd`).
-6. RViz, unless `rviz:=false` is passed.
+5. RViz, unless `rviz:=false` is passed.
 
 The ros2_control hardware is chosen with `hardware_type`:
 - `mock` (`mock_components/GenericSystem`): the joints hold their initial position and there is no physics.
@@ -42,7 +41,6 @@ The ros2_control hardware is chosen with `hardware_type`:
 ```bash
 ros2 launch bringup_robot bringup.launch.py                 # mock hardware + RViz
 ros2 launch bringup_robot bringup.launch.py rviz:=false     # headless
-ros2 launch bringup_robot bringup.launch.py teleop:=true    # + gamepad
 ros2 launch bringup_robot bringup.launch.py hardware_type:=sim ml_repo:=/path/to/exo-RL-mujoco
 ```
 
@@ -51,10 +49,11 @@ ros2 launch bringup_robot bringup.launch.py hardware_type:=sim ml_repo:=/path/to
 | `hardware_type` | `mock` | ros2_control hardware: `mock` or `sim` |
 | `rviz` | `true` | Start RViz |
 | `use_sim_time` | `true` for `sim`, else `false` | Use `/clock` from the simulator |
-| `teleop` | `false` | Start `joy_node` and `input_mapper` |
 | `ml_repo` | — | `sim` only: path to exo-RL-mujoco |
 | `task` | `squat` | `sim` only: what the simulated person does |
 | `sim_realtime` | `true` | `sim` only: pace at real time, or run flat out |
+
+To operate it (enable, mode, e-stop), run `ros2 run exo_operator operator` in its own terminal; see `exo_operator/README.md`.
 
 To view the model by itself with joint sliders (no ros2_control), run `ros2 launch exo_description display.launch.py`.
 

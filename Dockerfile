@@ -24,7 +24,7 @@ COPY src/exo_description/package.xml /tmp/deps/src/exo_description/package.xml
 COPY src/bringup_robot/package.xml   /tmp/deps/src/bringup_robot/package.xml
 COPY src/exo_controller/package.xml  /tmp/deps/src/exo_controller/package.xml
 COPY src/exo_msgs/package.xml        /tmp/deps/src/exo_msgs/package.xml
-COPY src/input_mapper/package.xml    /tmp/deps/src/input_mapper/package.xml
+COPY src/exo_operator/package.xml    /tmp/deps/src/exo_operator/package.xml
 COPY src/exo_sim/package.xml         /tmp/deps/src/exo_sim/package.xml
 
 RUN apt-get update \

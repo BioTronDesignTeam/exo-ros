@@ -1,18 +1,11 @@
 """
 Bring up the exoskeleton stack on ros2_control.
 
-    ros2 launch bringup_robot bringup.launch.py                       # mock hardware + RViz
-    ros2 launch bringup_robot bringup.launch.py rviz:=false           # headless
-    ros2 launch bringup_robot bringup.launch.py teleop:=true          # + joy and input_mapper
-    ros2 launch bringup_robot bringup.launch.py hardware_type:=sim ml_repo:=/path/to/exo-RL-mujoco
+ros2 launch bringup_robot bringup.launch.py # mock hardware + RViz
+ros2 launch bringup_robot bringup.launch.py rviz:=false # no RViz
+ros2 launch bringup_robot bringup.launch.py hardware_type:=sim ml_repo:=/path/to/exo-RL-mujoco
 
-hardware_type picks the ros2_control hardware plugin
-(see exo_description/urdf/exo.ros2_control.xacro).
-  mock: no physics, joints stay where they start
-  sim:  the exo-RL-mujoco training env (MyoLeg + exo) via exo_sim; sim time on by default
-  real (CAN/ODrive) comes later.
-joint_state_broadcaster is the only publisher of /joint_states.
-exo_controller starts active with zero torque; see exo_controller/README.md.
+To operate it (enable, mode, e-stop), run in its own terminal: ros2 run exo_operator operator
 """
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
@@ -28,7 +21,6 @@ def generate_launch_description():
     hardware_type = LaunchConfiguration('hardware_type')
     rviz = LaunchConfiguration('rviz')
     use_sim_time = LaunchConfiguration('use_sim_time')
-    teleop = LaunchConfiguration('teleop')
 
     robot_description = ParameterValue(
         Command([
@@ -61,9 +53,6 @@ def generate_launch_description():
         DeclareLaunchArgument(
             'sim_realtime', default_value='true',
             description='hardware_type:=sim: pace the sim at real time (false: run flat out)'),
-        DeclareLaunchArgument(
-            'teleop', default_value='false',
-            description='Start joy_node and input_mapper (gamepad -> /intent, /teleop_cmd)'),
 
         # The simulated exo: exo-RL-mujoco's training env behind exo_sim/TopicSystem.
         Node(
@@ -100,19 +89,6 @@ def generate_launch_description():
             package='controller_manager',
             executable='spawner',
             arguments=['exo_controller', '--controller-manager', '/controller_manager'],
-            output='screen'),
-
-        Node(
-            package='joy',
-            executable='joy_node',
-            parameters=[{'use_sim_time': use_sim_time}],
-            condition=IfCondition(teleop),
-            output='screen'),
-        Node(
-            package='input_mapper',
-            executable='input_mapper',
-            parameters=[{'use_sim_time': use_sim_time}],
-            condition=IfCondition(teleop),
             output='screen'),
 
         Node(

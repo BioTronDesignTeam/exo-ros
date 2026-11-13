@@ -15,7 +15,7 @@ It is designed with a **modular robotics architecture** separating description, 
 - **bringup_robot** — System launch package used to start the full robot stack.  
 - **exo_controller** — ros2_control controller: IDLE/TELEOP/POLICY modes behind torque, rate and position limits, command timeouts, NaN checks and a latched e-stop.  
 - **exo_msgs** — Custom ROS2 messages for robot intent and state communication.  
-- **input_mapper** — Maps a gamepad (`/joy`) to `/intent` (enable, mode, e-stop) and `/teleop_cmd` for `exo_controller`.  
+- **exo_operator** — keyboard console on the operator's laptop: sends `/intent` (enable, mode, e-stop, blend) and shows the controller status.  
 - **exo_sim** — `hardware_type:=sim`: runs the exo-RL-mujoco training environment (MyoLeg + exo) as the hardware behind ros2_control.  
 - **mujoco_ros2_control** — vendored MuJoCo ros2_control interface (not used: MyoLeg's muscles need exo-RL-mujoco's Python controller, so `exo_sim` runs that env instead).  
 
@@ -39,7 +39,7 @@ The only requirement is Docker: [Docker Desktop](https://www.docker.com/products
 docker compose up --build
 ```
 
-The first build downloads the ROS image (~4 GB) and takes several minutes. Later runs start immediately. This launches `bringup_robot/bringup.launch.py`: `robot_state_publisher`, the ros2_control controller manager with mock hardware, `joint_state_broadcaster` (the only `/joint_states` publisher), `exo_controller` (starts with zero torque) and RViz. Add `teleop:=true` for gamepad control. To view the model alone with joint sliders, run `ros2 launch exo_description display.launch.py`.
+The first build downloads the ROS image (~4 GB) and takes several minutes. Later runs start immediately. This launches `bringup_robot/bringup.launch.py`: `robot_state_publisher`, the ros2_control controller manager with mock hardware, `joint_state_broadcaster` (the only `/joint_states` publisher), `exo_controller` (starts with zero torque) and RViz. To operate it, run `ros2 run exo_operator operator` in another terminal. To view the model alone with joint sliders, run `ros2 launch exo_description display.launch.py`.
 
 Open more shells in the running container (ROS is already sourced):
 
