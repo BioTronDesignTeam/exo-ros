@@ -16,7 +16,7 @@ setup(
     maintainer_email='gaeunyoo3626@gmail.com',
     description='Keyboard operator console that sends /intent to exo_controller',
     license='Apache-2.0',
-    tests_require=['pytest'],
+    extras_require={'test': ['pytest']},
     entry_points={
         'console_scripts': ['operator = exo_operator.operator_node:main'],
     },
