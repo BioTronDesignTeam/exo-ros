@@ -50,3 +50,13 @@ def test_unknown_key_changes_nothing():
     s = OperatorState()
     assert s.handle('x') == ''
     assert s == OperatorState()
+
+
+def test_enable_waits_for_controller():
+    s = OperatorState()
+    s.handle('e', controller_ready=False)
+    assert not s.enable
+    s.handle('e', controller_ready=True)
+    assert s.enable
+    s.handle('e', controller_ready=False)  # disabling is always allowed
+    assert not s.enable

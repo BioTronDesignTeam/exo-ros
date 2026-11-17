@@ -14,6 +14,10 @@ GATES = ['ACTIVE', 'IDLE', 'NOT_ARMED', 'DISABLED', 'INTENT_STALE', 'COMMAND_STA
 FAULTS = ['', 'ESTOP', 'NAN_STATE', 'NAN_COMMAND']
 
 
+def gate_name(g: int) -> str:
+    return GATES[g] if g < len(GATES) else str(g)
+
+
 class OperatorNode(Node):
 
     def __init__(self):
@@ -38,9 +42,13 @@ class OperatorNode(Node):
             if key == 'q':
                 self.done = True
                 return
-            note = self.state.handle(key)
+            note = self.state.handle(key, self.controller_ready())
             if note:
                 self.note = note
+
+    def controller_ready(self) -> bool:
+        # It must have seen our enable=false first, or it won't arm.
+        return self.status is not None and gate_name(self.status.gate) != 'INTENT_STALE'
 
     def tick(self):
         self.read_keys()
@@ -58,9 +66,12 @@ class OperatorNode(Node):
         else:
             st = self.status
             fault = f' {FAULTS[st.fault]}' if st.fault < len(FAULTS) and st.fault else ''
-            got = (f'controller {GATES[st.gate] if st.gate < len(GATES) else st.gate}{fault}  '
+            got = (f'controller {gate_name(st.gate)}{fault}  '
                    f"effort {' '.join(f'{e:+5.1f}' for e in st.effort)} Nm")
-        sys.stdout.write(f'\r\033[K{want} | {got} | {self.note}')
+        note = self.note
+        if self.status is not None and s.enable and gate_name(self.status.gate) == 'NOT_ARMED':
+            note = 'controller needs re-arming: press e twice'
+        sys.stdout.write(f'\r\033[K{want} | {got} | {note}')
         sys.stdout.flush()
 
 

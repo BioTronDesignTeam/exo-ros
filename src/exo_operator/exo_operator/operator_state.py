@@ -16,8 +16,8 @@ class OperatorState:
     blend_ratio: float = 0.0
     estop: bool = False
 
-    def handle(self, key: str) -> str:
-        """Apply one key press. Returns a short note for the operator ('' if none)."""
+    def handle(self, key: str, controller_ready: bool = True) -> str:
+        """Apply one key press; returns a short note ('' if none)."""
         if key == ' ':
             self.estop, self.enable = True, False
             return 'E-STOP engaged: press r to release'
@@ -29,6 +29,8 @@ class OperatorState:
         if key == 'e':
             if self.estop:
                 return 'e-stop is engaged: press r first'
+            if not self.enable and not controller_ready:
+                return 'controller not receiving /intent yet: wait, then press e'
             self.enable = not self.enable
             return 'enabled' if self.enable else 'disabled'
         if key in ('0', '1', '2'):
