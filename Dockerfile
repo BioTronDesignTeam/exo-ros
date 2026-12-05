@@ -26,6 +26,7 @@ COPY src/exo_controller/package.xml  /tmp/deps/src/exo_controller/package.xml
 COPY src/exo_msgs/package.xml        /tmp/deps/src/exo_msgs/package.xml
 COPY src/exo_operator/package.xml    /tmp/deps/src/exo_operator/package.xml
 COPY src/exo_sim/package.xml         /tmp/deps/src/exo_sim/package.xml
+COPY src/exo_policy/package.xml      /tmp/deps/src/exo_policy/package.xml
 
 RUN apt-get update \
  && rosdep update --rosdistro ${ROS_DISTRO} \

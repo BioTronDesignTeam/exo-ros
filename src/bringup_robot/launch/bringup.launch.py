@@ -4,12 +4,13 @@ Bring up the exoskeleton stack on ros2_control.
 ros2 launch bringup_robot bringup.launch.py # mock hardware + RViz
 ros2 launch bringup_robot bringup.launch.py rviz:=false # no RViz
 ros2 launch bringup_robot bringup.launch.py hardware_type:=sim ml_repo:=/path/to/exo-RL-mujoco
+ros2 launch bringup_robot bringup.launch.py hardware_type:=sim ml_repo:=... policy_export:=...
 
 To operate it (enable, mode, e-stop), run in its own terminal: ros2 run exo_operator operator
 """
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
-from launch.conditions import IfCondition, LaunchConfigurationEquals
+from launch.conditions import IfCondition, LaunchConfigurationEquals, LaunchConfigurationNotEquals
 from launch.substitutions import (Command, LaunchConfiguration, PathJoinSubstitution,
                                   PythonExpression)
 from launch_ros.actions import Node
@@ -53,6 +54,9 @@ def generate_launch_description():
         DeclareLaunchArgument(
             'sim_realtime', default_value='true',
             description='hardware_type:=sim: pace the sim at real time (false: run flat out)'),
+        DeclareLaunchArgument(
+            'policy_export', default_value='',
+            description='Exported policy folder (policy.pt, deploy_config.json); empty: none'),
 
         # The simulated exo: exo-RL-mujoco's training env behind exo_sim/TopicSystem.
         Node(
@@ -89,6 +93,16 @@ def generate_launch_description():
             package='controller_manager',
             executable='spawner',
             arguments=['exo_controller', '--controller-manager', '/controller_manager'],
+            output='screen'),
+
+        # Exported exo-RL-mujoco policy: sensors -> /policy_torque.
+        Node(
+            package='exo_policy',
+            executable='policy',
+            parameters=[{'ml_repo': LaunchConfiguration('ml_repo'),
+                         'export_dir': LaunchConfiguration('policy_export'),
+                         'use_sim_time': use_sim_time}],
+            condition=LaunchConfigurationNotEquals('policy_export', ''),
             output='screen'),
 
         Node(

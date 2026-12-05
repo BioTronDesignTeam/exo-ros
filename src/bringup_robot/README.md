@@ -27,7 +27,8 @@ Instead of launching multiple components manually, this package provides a **sin
 2. `ros2_control_node`, the controller manager, configured by `config/controllers.yaml` (500 Hz).
 3. `joint_state_broadcaster`, the only publisher of `/joint_states`.
 4. `exo_controller`, which starts with zero torque and needs `/intent` to enable (see `exo_controller/README.md`).
-5. RViz, unless `rviz:=false` is passed.
+5. `exo_policy`, if `policy_export` is set (see `exo_policy/README.md`).
+6. RViz, unless `rviz:=false` is passed.
 
 The ros2_control hardware is chosen with `hardware_type`:
 - `mock` (`mock_components/GenericSystem`): the joints hold their initial position and there is no physics.
@@ -42,6 +43,8 @@ The ros2_control hardware is chosen with `hardware_type`:
 ros2 launch bringup_robot bringup.launch.py                 # mock hardware + RViz
 ros2 launch bringup_robot bringup.launch.py rviz:=false     # headless
 ros2 launch bringup_robot bringup.launch.py hardware_type:=sim ml_repo:=/path/to/exo-RL-mujoco
+ros2 launch bringup_robot bringup.launch.py hardware_type:=sim ml_repo:=/path/to/exo-RL-mujoco \
+    policy_export:=/path/to/exo-RL-mujoco/runs/<name>/export   # + the policy
 ```
 
 | Argument | Default | Meaning |
@@ -52,6 +55,7 @@ ros2 launch bringup_robot bringup.launch.py hardware_type:=sim ml_repo:=/path/to
 | `ml_repo` | — | `sim` only: path to exo-RL-mujoco |
 | `task` | `squat` | `sim` only: what the simulated person does |
 | `sim_realtime` | `true` | `sim` only: pace at real time, or run flat out |
+| `policy_export` | — | Exported policy folder; starts `exo_policy` (also needs `ml_repo`) |
 
 To operate it (enable, mode, e-stop), run `ros2 run exo_operator operator` in its own terminal; see `exo_operator/README.md`.
 
