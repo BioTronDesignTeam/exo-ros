@@ -20,7 +20,7 @@ exo_controller:
     kd: [1.0, 1.0, 1.0, 1.0]      # N*m*s/rad
 
     # max_effort: [40.0, 40.0, 40.0, 40.0]  # optional, can only tighten the URDF limit
-    max_effort_rate: 200.0      # N*m/s
+    max_effort_rate: 1500.0     # N*m/s, same as training (exo.rate_limit in exo-RL-mujoco)
     max_teleop_velocity: 1.0    # rad/s
     command_timeout: 0.1        # s, /teleop_cmd and /policy_torque
     intent_timeout: 0.25        # s, /intent

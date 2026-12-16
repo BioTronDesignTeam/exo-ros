@@ -54,7 +54,7 @@ Position and effort limits come from the URDF (`<limit lower upper effort>`), re
 | `joints` | — (required) | must match the `<ros2_control>` joints; `bringup_robot/test/test_joint_names.py` checks this |
 | `kp`, `kd` | — (required) | one value per joint (TELEOP) |
 | `max_effort` | URDF | optional, one value per joint; can only tighten the URDF value |
-| `max_effort_rate` | 200 N·m/s | |
+| `max_effort_rate` | 1500 N·m/s | matches the training rate limit; lower it for gentler TELEOP |
 | `max_teleop_velocity` | 1.0 rad/s | |
 | `command_timeout` | 0.1 s | `/teleop_cmd`, `/policy_torque` |
 | `intent_timeout` | 0.25 s | `/intent` |

@@ -47,7 +47,7 @@ CallbackReturn ExoController::on_init() {
     auto_declare<std::vector<double>>("kp", {});
     auto_declare<std::vector<double>>("kd", {});
     auto_declare<std::vector<double>>("max_effort", {});
-    auto_declare<double>("max_effort_rate", 200.0);
+    auto_declare<double>("max_effort_rate", 1500.0);
     auto_declare<double>("max_teleop_velocity", 1.0);
     auto_declare<double>("command_timeout", 0.1);
     auto_declare<double>("intent_timeout", 0.25);

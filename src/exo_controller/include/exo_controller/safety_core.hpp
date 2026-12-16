@@ -29,7 +29,7 @@ struct SafetyParams {
   std::vector<double> kp; // N*m/rad (TELEOP)
   std::vector<double> kd; // N*m*s/rad (TELEOP)
 
-  double max_effort_rate = 200.0; // N*m/s
+  double max_effort_rate = 1500.0; // N*m/s
   double max_teleop_velocity = 1.0; // rad/s
   double command_timeout = 0.1; // s, teleop/policy command freshed on this timeout
   double intent_timeout = 0.25; // s, Intent freshness (link watchdog)
