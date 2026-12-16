@@ -18,7 +18,7 @@ ros2 launch bringup_robot bringup.launch.py hardware_type:=sim \
 ros2 run exo_operator operator
 ```
 
-Needs the ML repo's Python dependencies (`torch`, `numpy`). See "Known issues" below for the torch version.
+Needs `onnxruntime` and `numpy`, plus the ML repo itself. torch is not needed: the export is `policy.onnx`.
 
 ## Topics
 
@@ -41,7 +41,7 @@ When the controller enters POLICY with the gate ACTIVE, the node resets the poli
 | Name | Default | |
 |---|---|---|
 | `ml_repo` | — | path to exo-RL-mujoco |
-| `export_dir` | — | folder with `policy.pt` and `deploy_config.json` |
+| `export_dir` | — | folder with `policy.onnx` and `deploy_config.json` |
 | `joints` | left hip, left knee, right hip, right knee | ROS joint names in the policy's order (hip_l, knee_l, hip_r, knee_r) |
 | `sensor_timeout` | `0.05` | seconds before an input counts as stale |
 
@@ -55,7 +55,6 @@ EXO_ML_REPO=/path/to/exo-RL-mujoco EXO_POLICY_EXPORT=/path/to/export \
     python3 -m pytest src/exo_policy/test
 ```
 
-## Known issues
+## Inference cost
 
-- **torch ≥ 2.10 removed TorchScript (`torch.jit`).** exo-RL-mujoco's `export_policy.py` and `DeployController.from_export` both use it, so they need an older torch (2.9 works) until the ML repo moves to `torch.export` or ONNX.
-- On the Jetson, TensorRT inference is Roadmap step 6.
+The actor is a 139k-parameter MLP: one onnxruntime call takes about 30 µs on a laptop CPU, against a 10 ms control period. It runs on the CPU, so the Jetson needs no CUDA or TensorRT for it.

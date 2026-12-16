@@ -56,7 +56,7 @@ def generate_launch_description():
             description='hardware_type:=sim: pace the sim at real time (false: run flat out)'),
         DeclareLaunchArgument(
             'policy_export', default_value='',
-            description='Exported policy folder (policy.pt, deploy_config.json); empty: none'),
+            description='Exported policy folder (policy.onnx, deploy_config.json); empty: none'),
 
         # The simulated exo: exo-RL-mujoco's training env behind exo_sim/TopicSystem.
         Node(
