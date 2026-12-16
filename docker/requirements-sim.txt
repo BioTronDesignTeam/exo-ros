@@ -1,0 +1,4 @@
+# exo_sim: the exo-RL-mujoco env (same pins as that repo's requirements.txt)
+mujoco==3.14.0
+myo-sim==0.2.3
+gymnasium>=0.29
