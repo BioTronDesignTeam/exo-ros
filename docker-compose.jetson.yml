@@ -1,0 +1,38 @@
+# exo-ros on the Jetson (JetPack 6). See docs/jetson.md.
+#
+#   docker compose -f docker-compose.jetson.yml up --build -d
+#   docker compose -f docker-compose.jetson.yml exec exo bash
+#
+# Jazzy (Ubuntu 24.04) runs in the container on JetPack 6 (Ubuntu 22.04). The policy runs
+# on the CPU with onnxruntime, so the container needs no GPU, CUDA or TensorRT.
+services:
+  exo:
+    build:
+      context: .
+      target: runtime
+      args:
+        BASE_IMAGE: ros:jazzy-ros-base   # multi-arch: arm64 on the Jetson
+        WITH_SIM: "0"
+        ROSDEP_SKIP: rviz2
+    image: exo-ros:jazzy-jetson
+    container_name: exo-ros
+    # Host network: DDS discovery with the operator's laptop, and SocketCAN (can0).
+    network_mode: host
+    ipc: host
+    # Real-time scheduling for the controller manager.
+    cap_add: [SYS_NICE]
+    ulimits:
+      rtprio: 99
+      memlock: -1
+    environment:
+      ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-0}
+    volumes:
+      # Exported policies (each a folder with policy.onnx + deploy_config.json).
+      - ./policies:/policies:ro
+    restart: unless-stopped
+    # hardware_type:=real is not implemented yet; mock runs the full stack without motors.
+    command: >
+      ros2 launch bringup_robot bringup.launch.py hardware_type:=${HARDWARE_TYPE:-mock}
+      rviz:=false policy_export:=${POLICY_EXPORT:-}
+    stdin_open: true
+    tty: true

@@ -51,3 +51,6 @@ dist/
 docs/node_modules/*
 __pycache__/
 *.pyc
+
+# exported policies copied in for Docker (docker-compose.jetson.yml)
+policies/

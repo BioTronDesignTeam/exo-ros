@@ -10,3 +10,4 @@ log
 
 # Not built in the image (see Dockerfile); its bundled MuJoCo binaries are large.
 src/mujoco_ros2_control
+policies
