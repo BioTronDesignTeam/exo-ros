@@ -11,8 +11,8 @@ To operate it (enable, mode, e-stop), run in its own terminal: ros2 run exo_oper
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
 from launch.conditions import IfCondition, LaunchConfigurationEquals, LaunchConfigurationNotEquals
-from launch.substitutions import (Command, LaunchConfiguration, PathJoinSubstitution,
-                                  PythonExpression)
+from launch.substitutions import (Command, EnvironmentVariable, LaunchConfiguration,
+                                  PathJoinSubstitution, PythonExpression)
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
@@ -46,8 +46,8 @@ def generate_launch_description():
             default_value=PythonExpression(["'", hardware_type, "' == 'sim'"]),
             description='Use /clock from the simulator (default: true for hardware_type:=sim)'),
         DeclareLaunchArgument(
-            'ml_repo', default_value='',
-            description='hardware_type:=sim: path to the exo-RL-mujoco repo'),
+            'ml_repo', default_value=EnvironmentVariable('EXO_ML_REPO', default_value=''),
+            description='Path to exo-RL-mujoco (default: $EXO_ML_REPO, set in the Docker image)'),
         DeclareLaunchArgument(
             'task', default_value='squat',
             description='hardware_type:=sim: what the simulated person does (squat, walk, ...)'),

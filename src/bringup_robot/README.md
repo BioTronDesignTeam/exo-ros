@@ -52,7 +52,7 @@ ros2 launch bringup_robot bringup.launch.py hardware_type:=sim ml_repo:=/path/to
 | `hardware_type` | `mock` | ros2_control hardware: `mock` or `sim` |
 | `rviz` | `true` | Start RViz |
 | `use_sim_time` | `true` for `sim`, else `false` | Use `/clock` from the simulator |
-| `ml_repo` | — | `sim` only: path to exo-RL-mujoco |
+| `ml_repo` | `$EXO_ML_REPO` | path to exo-RL-mujoco, for `sim` and `policy_export` (the Docker image sets `EXO_ML_REPO`) |
 | `task` | `squat` | `sim` only: what the simulated person does |
 | `sim_realtime` | `true` | `sim` only: pace at real time, or run flat out |
 | `policy_export` | — | Exported policy folder; starts `exo_policy` (also needs `ml_repo`) |
