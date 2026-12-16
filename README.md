@@ -52,6 +52,28 @@ ros2 topic echo /joint_states
 
 After changing code, rebuild with `docker compose up --build`.
 
+### Run the MuJoCo sim
+
+The image also includes the exo-RL-mujoco simulation (the MyoLeg person wearing the exo), with a clone of that repo at `/opt/exo-RL-mujoco`:
+
+```bash
+docker compose --profile sim up --build sim
+docker compose exec sim ros2 run exo_operator operator   # in another terminal
+```
+
+To run a policy you trained, mount your own exo-RL-mujoco clone over the image's copy and point `POLICY_EXPORT` at the export:
+
+```bash
+POLICY_EXPORT=/opt/exo-RL-mujoco/runs/<name>/export \
+  docker compose --profile sim run --rm -v ~/exo-RL-mujoco:/opt/exo-RL-mujoco sim
+```
+
+Set `RVIZ=true` to open RViz as well. See `src/exo_sim/README.md` and `src/exo_policy/README.md`.
+
+### On the Jetson
+
+See [docs/jetson.md](docs/jetson.md). It covers a lighter arm64 image with no RViz or sim, `docker-compose.jetson.yml`, copying policies over, and CAN setup.
+
 ### Visualize in the browser (Foxglove)
 
 If GUI windows don't work on your host, run the Foxglove bridge in the container:
