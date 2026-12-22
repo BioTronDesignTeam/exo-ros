@@ -4,23 +4,15 @@
 `exo_msgs` defines **custom ROS 2 message types** used throughout the exoskeleton software stack.  
 These messages provide a standardized way for different nodes to exchange information specific to the exoskeleton system.
 
-They act as the **communication interface** between components such as controllers, sensors, and user intent estimation modules.
+They act as the **communication interface** between the operator console, the controller and the policy.
 
 ---
 
 ### Message Types
 
-The package currently provides two primary message definitions:
-
-- **`Intent.msg`**  
-  Represents the **user's intended motion or command**, such as desired movement direction, assistance level, or gait phase.
-
-- **`State.msg`**  
-  Represents the **current state of the exoskeleton**, including information such as:
-  - joint positions
-  - joint velocities
-  - forces or torques
-  - sensor readings
+- **`Intent.msg`**: what the operator asks for, sent on `/intent` by `exo_operator`: enable, mode (IDLE, TELEOP or POLICY), policy blend ratio and e-stop.
+- **`ControllerStatus.msg`**: what `exo_controller` is doing, published on `/exo_controller/status`: why torque is or isn't applied (`gate`), any latched fault, the requested mode and the commanded effort per joint.
+- **`State.msg`**: hip and knee positions, velocities and torques. No node uses it yet; joint states go out as `sensor_msgs/JointState` on `/joint_states`.
 
 ---
 
@@ -32,11 +24,10 @@ By using standardized message definitions, different nodes in the system can com
 
 While ROS provides many standard message types (e.g., `sensor_msgs`, `geometry_msgs`), they are often too generic for exoskeleton control.
 
-Custom messages allow the system to transmit **application-specific data**, such as:
+Custom messages carry **application-specific data**, such as:
 
-- joint torque commands
-- assistance levels
-- gait phase information
-- user motion intent
+- the operator's enable, mode and e-stop
+- how much of the policy torque to apply
+- the controller's safety state and faults
 
 This ensures that the communication interface is **tailored to the needs of the exoskeleton control architecture**.

@@ -27,7 +27,9 @@ joint_state_broadcaster <── position/velocity/effort <──/sim/joint_state
 
 ## Running
 
-You need a clone of [exo-RL-mujoco](https://github.com/BioTronDesignTeam/exo-RL-mujoco) and its simulation dependencies, installed for the Python that ROS uses. `torch` is not needed for the sim.
+With Docker, everything is already in the image; see "Run the MuJoCo sim" in the [main README](../../README.md#run-the-mujoco-sim).
+
+Without Docker, you need a clone of [exo-RL-mujoco](https://github.com/BioTronDesignTeam/exo-RL-mujoco) and its simulation dependencies, installed for the Python that ROS uses. `torch` is not needed for the sim.
 
 ```bash
 pip install "mujoco==3.14.0" "myo-sim==0.2.3" "gymnasium>=0.29"   # versions from its requirements.txt
@@ -38,7 +40,7 @@ On Ubuntu 24.04, `pip` refuses to install into the system Python, so use a virtu
 
 | Launch argument | Default | |
 |---|---|---|
-| `ml_repo` | — (required) | path to exo-RL-mujoco; the node runs from there, because its config paths are relative |
+| `ml_repo` | `$EXO_ML_REPO` | path to exo-RL-mujoco; the node runs from there, because its config paths are relative |
 | `task` | `squat` | what the person does: `squat`, `high_knees`, `quick_steps`, `backward_walk`, `walk` |
 | `sim_realtime` | `true` | pace at real time; `false` runs as fast as it can |
 | `use_sim_time` | `true` with `sim` | everything runs on the sim's `/clock` |
@@ -53,6 +55,5 @@ The node logs its speed every 5 s (`sim t=..., 1.00x real time`). If the muscle 
 
 ## Not done yet
 
-- **Docker:** the image doesn't install the sim's Python dependencies or include exo-RL-mujoco yet.
 - **Stale states:** if the sim stops publishing, `TopicSystem` keeps the last state. Under sim time everything stops together, so this is harmless here, but the real hardware interface will need a stale-sensor check.
 - **IMU orientation:** the sim publishes trunk pitch separately. On the real exo it will come from an orientation filter on the pelvis IMU (the `state_estimator`).

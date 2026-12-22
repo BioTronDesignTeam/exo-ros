@@ -7,8 +7,7 @@ It is designed with a **modular robotics architecture** separating description, 
 
 ## Tools & Simulation Used 
 - ROS2 Jazzy  
-- MuJoCo 3.4+  
-- NVIDIA Isaac Sim
+- MuJoCo 3.14.0 (through exo-RL-mujoco)
 
 ## Project Packages Break Down
 - **exo_description** — Robot description package: URDF model, meshes, RViz config and display launch file.  
@@ -58,7 +57,7 @@ The image also includes the exo-RL-mujoco simulation (the MyoLeg person wearing 
 
 ```bash
 docker compose --profile sim up --build sim
-docker compose exec sim ros2 run exo_operator operator   # in another terminal
+docker compose exec sim /entrypoint.sh ros2 run exo_operator operator   # in another terminal
 ```
 
 To run a policy you trained, mount your own exo-RL-mujoco clone over the image's copy and point `POLICY_EXPORT` at the export:
@@ -79,7 +78,7 @@ See [docs/jetson.md](docs/jetson.md). It covers a lighter arm64 image with no RV
 If GUI windows don't work on your host, run the Foxglove bridge in the container:
 
 ```bash
-docker compose exec exo ros2 launch foxglove_bridge foxglove_bridge_launch.xml
+docker compose exec exo /entrypoint.sh ros2 launch foxglove_bridge foxglove_bridge_launch.xml
 ```
 
 Then open <https://app.foxglove.dev> and choose **Open connection** → `ws://localhost:8765`.
@@ -119,10 +118,19 @@ rosdep update
 rosdep install --from-paths src --ignore-src -y
 ```
 
+The sim and the policy also need a clone of [exo-RL-mujoco](https://github.com/BioTronDesignTeam/exo-RL-mujoco) and some Python packages:
+
+```bash
+git clone https://github.com/BioTronDesignTeam/exo-RL-mujoco.git ~/exo-RL-mujoco
+export EXO_ML_REPO=~/exo-RL-mujoco   # add to ~/.bashrc to keep it
+pip install --break-system-packages "numpy<2" \
+  -r docker/requirements-policy.txt -r docker/requirements-sim.txt
+```
+
 ### Build the Workspace
 
 ```bash
-colcon build
+colcon build --packages-skip mujoco_ros2_control   # slow to build and not used by bringup
 ```
 
 ### Source the Workspace
